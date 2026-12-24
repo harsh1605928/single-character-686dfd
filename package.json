@@ -1,0 +1,13 @@
+{
+  "name": "filesure-financial-story",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "FileSure: an illustrative five-year financial story for a fictional company",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

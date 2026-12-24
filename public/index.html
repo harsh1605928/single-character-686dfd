@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Northstar Components (fictional): a five-year financial story | FileSure</title>
+  <meta name="description" content="An illustrative five-year financial story for a fictional Pune manufacturer, with every gap and amendment in the data shown openly.">
+  <meta name="theme-color" content="#14382A">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/anek-latin-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <aside class="disclaimer" aria-label="Fictional data notice" data-sample-only>
+    <p><strong>Fictional company, illustrative data.</strong> These are not real company filings.</p>
+  </aside>
+
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand" href="#main" aria-label="FileSure, back to top">
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#14382A"/><path d="M8 24V8h6v16zM18 24V8h6v5h-6m0 4h6v7h-6" fill="#F1F2E8"/></svg>
+        FileSure
+      </a>
+      <p id="status-tag" class="status-tag">Fictional data</p>
+      <nav aria-label="Page sections">
+        <ul>
+          <li><a href="#summary">Summary</a></li>
+          <li><a href="#chart">Chart</a></li>
+          <li><a href="#timeline">Timeline</a></li>
+          <li><a href="#notes">Data notes</a></li>
+          <li><a href="#table">Table</a></li>
+          <li><a href="#method">Method</a></li>
+          <li><a href="#data" class="nav-cta">Use your CSV</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div id="custom-banner" class="custom-banner" hidden>
+      <div class="wrap">
+        <p>You are viewing figures from your CSV, not the sample company. They have not been checked against any filing.</p>
+        <button type="button" class="btn btn-small" data-restore>Reset to sample</button>
+      </div>
+    </div>
+
+    <section class="hero wrap" aria-labelledby="headline">
+      <p class="company" data-sample-only><strong>Northstar Components Private Limited</strong> <span>a fictional company</span></p>
+      <h1 id="headline"><span>Revenue nearly tripled in four years.</span> <span>One year of profit is missing.</span></h1>
+      <div class="hero-side">
+        <p class="dek" data-sample-only>This is how five years of annual figures can read when they are laid out plainly, with the gaps left in.</p>
+        <dl class="facts" data-sample-only>
+          <div><dt>Business</dt><dd>Industrial electrical components</dd></div>
+          <div><dt>Based in</dt><dd>Pune, Maharashtra</dd></div>
+          <div><dt>Period</dt><dd>FY21–22 to FY25–26</dd></div>
+          <div><dt>Source</dt><dd>Invented for this page, not a filing</dd></div>
+        </dl>
+        <p class="dek" data-custom-only hidden>This is the story your CSV tells. Everything on the page has been recalculated from the rows you supplied, with any gaps left in.</p>
+      </div>
+      <figure class="profit-strip">
+        <figcaption id="strip-caption">Net profit, ₹ crore</figcaption>
+        <ol id="profit-strip"></ol>
+      </figure>
+      <noscript>
+        <p class="noscript">The charts and CSV tool need JavaScript. The illustrative figures in ₹ crore are: revenue 8.4, 11.2, 15.6, 18.9 (amended from 17.8) and 24.7; net profit 0.42, 0.68, not reported, 1.05 and 1.86, for FY21–22 to FY25–26.</p>
+      </noscript>
+    </section>
+
+    <section id="summary" class="wrap summary" aria-labelledby="summary-h">
+      <div class="summary-text">
+        <h2 id="summary-h">The story in one minute</h2>
+        <div id="summary-body" class="prose"></div>
+      </div>
+      <dl id="kpis" class="kpis"></dl>
+    </section>
+
+    <section id="chart" class="wrap" aria-labelledby="chart-h">
+      <div class="section-head">
+        <h2 id="chart-h">Revenue and profit, year by year</h2>
+        <p>Revenue is income from sales. Net profit is what is left after all costs and tax, usually a small fraction of revenue. <span id="chart-zoom"></span></p>
+        <p>Choose a year to see its figures, or <a href="#table">read the same data as a table</a>.</p>
+      </div>
+      <div class="chart-card">
+        <figure class="chart-main">
+          <div id="chart-scroll" class="chart-scroll">
+            <div id="chart-plot">
+              <div id="chart-svg"></div>
+              <div id="year-buttons" class="year-buttons" role="group" aria-label="Choose a fiscal year"></div>
+            </div>
+          </div>
+          <figcaption id="chart-caption"></figcaption>
+        </figure>
+        <div id="readout" class="readout" aria-live="polite" aria-atomic="true"></div>
+      </div>
+    </section>
+
+    <section id="timeline" class="wrap" aria-labelledby="timeline-h">
+      <div class="section-head">
+        <h2 id="timeline-h">Five-year timeline</h2>
+        <p data-sample-only>The most meaningful change in each year of the fictional company’s record.</p>
+      </div>
+      <ol id="timeline-list" class="timeline"></ol>
+    </section>
+
+    <section id="notes" class="notes-band" aria-labelledby="notes-h">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="notes-h">What to know before relying on these figures</h2>
+        </div>
+        <div id="notes-list" class="notes"></div>
+      </div>
+    </section>
+
+    <section id="table" class="wrap" aria-labelledby="table-h">
+      <div class="section-head">
+        <h2 id="table-h">Detailed financial table</h2>
+        <p class="swipe-hint">Swipe or scroll sideways to see all seven columns.</p>
+      </div>
+      <div class="table-scroll" role="region" aria-labelledby="table-h" tabindex="0">
+        <table>
+          <caption id="table-caption"><span></span></caption>
+          <thead>
+            <tr>
+              <th scope="col">Fiscal year</th>
+              <th scope="col" class="num">Revenue <small>₹ crore</small></th>
+              <th scope="col" class="num">Revenue growth</th>
+              <th scope="col" class="num">Net profit <small>₹ crore</small></th>
+              <th scope="col" class="num">Profit growth</th>
+              <th scope="col" class="num">Profit margin</th>
+              <th scope="col">Data status</th>
+            </tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="method" class="wrap method" aria-labelledby="method-h">
+      <h2 id="method-h">Methodology, assumptions and limitations</h2>
+      <div>
+      <dl>
+        <div><dt>Status of the data</dt><dd>Northstar Components Private Limited is invented. The sample figures were written for this page and do not come from any registry, audit or filing.</dd></div>
+        <div><dt>Units and periods</dt><dd>All amounts are in ₹ crore (1 crore = 10 million). Fiscal years run from 1 April to 31 March.</dd></div>
+        <div><dt>Net profit</dt><dd>Assumed to mean profit after tax for the full year. A negative figure is a net loss.</dd></div>
+        <div><dt>Profit margin</dt><dd>Net profit ÷ revenue × 100. It is shown only when that year has a net profit figure and revenue above zero.</dd></div>
+        <div><dt>Growth</dt><dd>(This year − previous year) ÷ previous year × 100. It is calculated only between consecutive years when both values exist and the earlier one is above zero. Profit growth is also left out for a loss-making year.</dd></div>
+        <div><dt>Annualised growth</dt><dd>(Last revenue ÷ first revenue)<sup>1 ÷ years elapsed</sup> − 1. It smooths the path and does not describe any single year.</dd></div>
+        <div><dt>Missing values</dt><dd>A blank net profit means “not reported”. It is never treated as zero, averaged or estimated, and any figure that depends on it is also left out.</dd></div>
+        <div><dt>Amended values</dt><dd>Calculations use the latest amended figure. The original is disclosed in the notes and table.</dd></div>
+        <div><dt>Rounding</dt><dd>Percentages are calculated from unrounded inputs and shown to one decimal place. Percentage-point gaps use the displayed figures.</dd></div>
+      </dl>
+      <h3 id="limits-h">What this page cannot tell you</h3>
+      <ul class="limits" aria-labelledby="limits-h">
+        <li>Whether a company is financially healthy. Cash flow, debt, assets and tax are not covered.</li>
+        <li>Why a figure changed. No management commentary, auditor’s report or notes to accounts are included.</li>
+        <li>Whether a figure is correct. The checks catch format errors and unlikely values, not wrong ones.</li>
+        <li>How growth compares with prices or peers. Figures are not adjusted for inflation or set against the industry.</li>
+      </ul>
+      <p class="limits-end">This is a demonstration of presentation, not accounting, legal or investment advice.</p>
+      </div>
+    </section>
+
+    <section id="data" class="data-band" aria-labelledby="data-h">
+      <div class="wrap data-grid">
+        <div class="data-intro">
+          <h2 id="data-h">Use your own figures</h2>
+          <p>Edit the sample, paste a CSV or choose a file. The whole page updates once every row passes the checks.</p>
+          <h3>Format</h3>
+          <ul>
+            <li>The first row is <code>year,revenue,netProfit</code></li>
+            <li>Years look like <code>FY21-22</code> or <code>2021-22</code>, with no duplicates</li>
+            <li>Amounts are plain numbers in ₹ crore, with up to 4 decimals</li>
+            <li>Revenue is zero or above. A net loss is negative: <code>-1.2</code></li>
+            <li>Leave <code>netProfit</code> blank if it is missing, but keep the comma: <code>FY23-24,15.6,</code></li>
+            <li>Include 2 to 10 fiscal years</li>
+          </ul>
+          <p class="fine">Your data stays in this browser tab and is never uploaded. Reloading the page brings back the sample.</p>
+        </div>
+
+        <form id="csv-form" class="csv-form" novalidate>
+          <div id="csv-errors" class="message message-error" role="alert" tabindex="-1" hidden></div>
+          <div id="csv-status" class="message message-ok" role="status"></div>
+          <label for="csv-text">CSV data</label>
+          <textarea id="csv-text" rows="9" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-describedby="csv-hint"></textarea>
+          <p id="csv-hint" class="fine">If anything fails a check, the page keeps showing the previous figures.</p>
+          <div id="dropzone" class="dropzone">
+            <label for="csv-file">Or choose a CSV file</label>
+            <input id="csv-file" type="file" accept=".csv,text/csv">
+            <span class="fine">You can also drop a file here. Maximum 20 KB.</span>
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn btn-primary">Check and update page</button>
+            <button type="button" class="btn" data-restore>Reset to sample</button>
+            <button type="button" class="btn btn-plain" id="csv-clear">Clear box</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>FileSure</strong></p>
+      <p>Northstar Components Private Limited is fictional. Any resemblance to a real company is coincidental. All sample figures are illustrative and must not be used for investment, credit or compliance decisions.</p>
+    </div>
+  </footer>
+</body>
+</html>

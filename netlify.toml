@@ -1,0 +1,23 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# Static site with no build output. The command runs the unit tests, so a
+# deploy fails if the CSV rules or the published figures break.
+[build]
+  command = "npm test"
+  publish = "public"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    # The CSV form is handled in the browser, so no form on this site may ever
+    # submit anywhere. Scripts and framing are left open because Netlify's own
+    # deploy preview tools rely on them.
+    Content-Security-Policy = "form-action 'none'; base-uri 'none'; object-src 'none'"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
